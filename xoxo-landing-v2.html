@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xoxo Gonzales – Recetas Saludables que Transforman tu Vida</title>
+<meta name="description" content="Descubre recetas saludables, fáciles y deliciosas. Ebooks, planes de comida y más. Únete a 16.000 personas que ya comen mejor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#1a3325;--g2:#2d5a3d;--g3:#4a8c5c;--g4:#7ab893;--g5:#b8ddc8;--g6:#e8f4ed;
+  --c-amber:#d4813a;--c-amber-light:#f5e6d3;
+  --c-cream:#faf8f4;--c-white:#ffffff;
+  --c-text:#1a1a1a;--c-muted:#5a6672;--c-light:#8a9ba8;
+  --r:14px;--r-lg:24px;--r-xl:40px;
+  --shadow-soft:0 4px 24px rgba(26,51,37,0.08);
+  --shadow-med:0 8px 40px rgba(26,51,37,0.14);
+  --shadow-strong:0 20px 60px rgba(26,51,37,0.2);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--c-cream);color:var(--c-text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;transition:all .4s ease}
+nav.scrolled{background:rgba(250,248,244,0.92);backdrop-filter:blur(20px);padding:14px 48px;box-shadow:0 1px 0 rgba(0,0,0,0.06)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--c-white);text-decoration:none;transition:color .3s}
+nav.scrolled .nav-logo{color:var(--g1)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .3s;letter-spacing:.02em}
+nav.scrolled .nav-links a{color:var(--c-muted)}
+.nav-links a:hover{color:var(--c-white)}
+nav.scrolled .nav-links a:hover{color:var(--g2)}
+.nav-cta{background:var(--c-amber);color:#fff !important;padding:10px 22px;border-radius:100px;font-size:.85rem !important;transition:background .2s,transform .15s !important}
+.nav-cta:hover{background:#b86e2a !important;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:22px;height:2px;background:white;border-radius:2px;transition:all .3s}
+nav.scrolled .hamburger span{background:var(--g1)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:linear-gradient(150deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 80%,#5aaa78 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb1{width:600px;height:600px;right:-100px;top:-150px;background:radial-gradient(circle,rgba(90,170,120,0.3) 0%,transparent 70%)}
+.orb2{width:400px;height:400px;left:-80px;bottom:-100px;background:radial-gradient(circle,rgba(255,255,255,0.06) 0%,transparent 70%)}
+.orb3{width:200px;height:200px;right:30%;top:20%;background:radial-gradient(circle,rgba(212,129,58,0.2) 0%,transparent 70%)}
+
+.hero-inner{max-width:1200px;margin:0 auto;padding:120px 48px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;position:relative;z-index:2}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:100px;padding:7px 16px;font-size:.78rem;color:rgba(255,255,255,0.85);letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px;backdrop-filter:blur(8px);animation:fadeUp .6s ease both .1s}
+.hero-tag::before{content:'';width:6px;height:6px;background:#7dffb0;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,4.5vw,4rem);color:#fff;line-height:1.1;margin-bottom:22px;animation:fadeUp .6s ease both .2s;font-weight:600}
+.hero h1 em{font-style:italic;color:#9de8b8}
+.hero h1 strong{display:block;font-weight:600}
+
+.hero-desc{font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.8;max-width:480px;margin-bottom:36px;animation:fadeUp .6s ease both .3s}
+.hero-desc strong{color:#fff;font-weight:600}
+
+/* Countdown */
+.cd-wrap{margin-bottom:36px;animation:fadeUp .6s ease both .35s}
+.cd-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px}
+.countdown{display:flex;gap:12px}
+.cd-unit{text-align:center}
+.cd-box{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:12px 16px;min-width:64px;backdrop-filter:blur(6px);transition:background .2s}
+.cd-box:hover{background:rgba(255,255,255,0.16)}
+.cd-num{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;line-height:1;font-weight:600}
+.cd-sep{color:rgba(255,255,255,0.3);font-size:1.8rem;padding-top:8px;align-self:flex-start;font-family:'Cormorant Garamond',serif}
+.cd-text{display:block;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:4px}
+
+/* Form */
+.hero-form{animation:fadeUp .6s ease both .4s}
+.form-label{font-size:.82rem;color:rgba(255,255,255,0.65);margin-bottom:10px;display:block}
+.form-label strong{color:#9de8b8}
+.input-group{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.input-row{display:flex;gap:10px}
+.field{flex:1;background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);border-radius:12px;padding:14px 18px;color:#fff;font-size:.92rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:all .25s;backdrop-filter:blur(6px)}
+.field::placeholder{color:rgba(255,255,255,0.4)}
+.field:focus{border-color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.16)}
+.btn-main{background:var(--c-amber);color:#fff;border:none;border-radius:12px;padding:14px 26px;font-size:.92rem;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap;letter-spacing:.01em}
+.btn-main:hover{background:#b86e2a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,129,58,0.4)}
+.btn-main:active{transform:translateY(0)}
+.form-note{font-size:.72rem;color:rgba(255,255,255,0.35);margin-top:6px}
+.success-msg{display:none;margin-top:12px;background:rgba(125,255,176,0.15);border:1px solid rgba(125,255,176,0.3);border-radius:10px;padding:13px 16px;color:#9de8b8;font-size:.88rem}
+
+/* Social pills */
+.social-strip{display:flex;gap:10px;margin-top:28px;align-items:center;animation:fadeUp .6s ease both .5s;flex-wrap:wrap}
+.social-strip span{font-size:.8rem;color:rgba(255,255,255,0.4)}
+.social-pill{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:100px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);text-decoration:none;font-size:.8rem;font-weight:500;transition:all .2s;backdrop-filter:blur(6px)}
+.social-pill:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.4);transform:translateY(-1px)}
+.social-pill svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+/* Hero right */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;animation:fadeUp .7s ease both .2s}
+.photo-frame{width:360px;height:460px;border-radius:28px 28px 80px 28px;background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;backdrop-filter:blur(4px)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.photo-placeholder{text-align:center;color:rgba(255,255,255,0.45);font-size:.9rem;line-height:1.6}
+.photo-placeholder span{font-size:2.5rem;display:block;margin-bottom:10px}
+
+.float-badge{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-strong)}
+.fb-tl{top:30px;right:-50px}
+.fb-br{bottom:-16px;left:-44px}
+.fb-icon{font-size:1.4rem;display:block;margin-bottom:4px}
+.fb-val{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--g2);display:block;line-height:1}
+.fb-lbl{font-size:.7rem;color:var(--c-muted);letter-spacing:.05em}
+.decorative-ring{position:absolute;width:420px;height:520px;border:1.5px dashed rgba(255,255,255,0.12);border-radius:30px 30px 90px 30px;top:-20px;right:-20px;pointer-events:none}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-visual{animation:fadeUp .7s ease both .2s}
+.photo-frame{animation:float 6s ease-in-out infinite 1s}
+.fb-tl{animation:float 5s ease-in-out infinite .5s}
+.fb-br{animation:float 5.5s ease-in-out infinite}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--g1);padding:18px 48px;display:flex;justify-content:center;gap:48px;align-items:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:.83rem}
+.trust-icon{font-size:1.1rem}
+.trust-item strong{color:#fff;font-weight:600}
+
+/* ── SECTION COMMON ── */
+section{padding:90px 48px}
+.s-inner{max-width:1100px;margin:0 auto}
+.s-tag{display:inline-flex;align-items:center;gap:6px;background:var(--g6);color:var(--g2);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:6px 14px;border-radius:100px;margin-bottom:16px}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--c-text);margin-bottom:14px;line-height:1.15;font-weight:600}
+.s-title em{color:var(--g3);font-style:italic}
+.s-sub{color:var(--c-muted);font-size:1rem;max-width:520px;line-height:1.8;margin-bottom:50px}
+
+/* ── PRODUCTOS ── */
+.products-section{background:var(--c-cream)}
+.products-header{text-align:center}
+.products-header .s-sub{margin:0 auto 50px}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+.product-card{background:#fff;border-radius:var(--r-lg);overflow:hidden;border:1.5px solid rgba(0,0,0,0.06);transition:all .3s ease;position:relative;cursor:pointer}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-strong);border-color:rgba(74,140,92,0.2)}
+.product-card.featured{border-color:var(--g3);border-width:2px}
+
+.card-ribbon{position:absolute;top:16px;right:16px;background:var(--c-amber);color:#fff;font-size:.7rem;font-weight:600;padding:5px 12px;border-radius:100px;letter-spacing:.05em;z-index:2}
+.card-featured-tag{position:absolute;top:16px;left:16px;background:var(--g3);color:#fff;font-size:.7rem;font-weight:600;padding:5px 12px;border-radius:100px;z-index:2}
+
+.card-visual{height:180px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden}
+.cv-1{background:linear-gradient(135deg,#e8f4ed,#c8e8d5)}
+.cv-2{background:linear-gradient(135deg,#fef3ea,#fde0c4)}
+.cv-3{background:linear-gradient(135deg,#e8f0fe,#c8d8f8)}
+.cv-4{background:linear-gradient(135deg,#fce8f3,#f8c8e4)}
+
+.card-body{padding:24px 22px 22px}
+.card-meta{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.meta-pill{font-size:.68rem;padding:4px 10px;border-radius:100px;font-weight:500;letter-spacing:.03em}
+.mp-diff{background:#e8f4ed;color:var(--g2)}
+.mp-time{background:#fef3ea;color:#a06028}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:8px;color:var(--c-text)}
+.card-desc{font-size:.85rem;color:var(--c-muted);line-height:1.65;margin-bottom:18px}
+.card-includes{margin-bottom:18px}
+.include-item{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--c-muted);margin-bottom:5px}
+.include-item::before{content:'✓';color:var(--g3);font-weight:700;font-size:.75rem;flex-shrink:0}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid #f0f0f0}
+.price-wrap{}
+.price-orig{font-size:.75rem;color:var(--c-light);text-decoration:line-through;display:block}
+.price-now{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--g2);line-height:1}
+.price-uyu{font-size:.7rem;color:var(--c-light)}
+.btn-card{background:var(--g2);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:.8rem;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-card:hover{background:var(--g1);transform:translateY(-1px)}
+.product-card.featured .btn-card{background:var(--c-amber)}
+.product-card.featured .btn-card:hover{background:#b86e2a}
+
+/* Membresía banner */
+.membership-banner{margin-top:28px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:var(--r-lg);padding:32px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mb-left{color:#fff}
+.mb-tag{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);font-size:.7rem;padding:5px 12px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin-bottom:10px}
+.mb-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:6px}
+.mb-desc{font-size:.87rem;color:rgba(255,255,255,0.7);max-width:400px;line-height:1.6}
+.mb-price{text-align:right;flex-shrink:0}
+.mb-amt{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:#fff;line-height:1;display:block}
+.mb-period{font-size:.78rem;color:rgba(255,255,255,0.55);margin-bottom:14px;display:block}
+.btn-mb{background:#fff;color:var(--g2);border:none;border-radius:10px;padding:12px 24px;font-size:.88rem;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s}
+.btn-mb:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+
+/* ── SOBRE MÍ ── */
+.about-section{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:center}
+.about-photo-wrap{position:relative}
+.about-photo{width:100%;aspect-ratio:3/4;border-radius:28px 28px 100px 28px;background:var(--g6);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.about-photo-ph{text-align:center;color:var(--g4)}
+.about-photo-ph span{font-size:2rem;display:block;margin-bottom:8px}
+.about-photo-ph p{font-size:.82rem;color:var(--g4)}
+.about-accent{position:absolute;bottom:-20px;right:-24px;background:var(--c-amber-light);border:2px solid var(--c-amber);border-radius:16px;padding:18px 22px;text-align:center}
+.aa-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--c-amber);display:block;line-height:1}
+.aa-lbl{font-size:.7rem;color:#a06028;letter-spacing:.05em}
+.about-deco{position:absolute;top:-16px;left:-20px;width:80px;height:80px;border:2px solid var(--g5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#fff}
+
+.about-content .s-sub{max-width:100%;margin-bottom:24px}
+.about-p{color:var(--c-muted);font-size:.95rem;line-height:1.85;margin-bottom:16px}
+.about-values{display:flex;gap:16px;margin:28px 0;flex-wrap:wrap}
+.value-chip{display:flex;align-items:center;gap:8px;background:var(--g6);border-radius:10px;padding:10px 14px;font-size:.82rem;color:var(--g1);font-weight:500}
+.value-chip span{font-size:1rem}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.stat-card{background:var(--c-cream);border-radius:14px;padding:18px 16px;text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--g2);display:block;line-height:1}
+.stat-l{font-size:.72rem;color:var(--c-muted);margin-top:4px;letter-spacing:.04em}
+
+/* ── TESTIMONIOS ── */
+.testimonials-section{background:var(--c-cream)}
+.testimonials-header{text-align:center}
+.testimonials-header .s-sub{margin:0 auto 50px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:#fff;border-radius:var(--r-lg);padding:28px 24px;border:1.5px solid rgba(0,0,0,0.05);transition:all .3s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-med)}
+.testi-stars{display:flex;gap:3px;margin-bottom:14px}
+.star{color:#f4c542;font-size:.9rem}
+.testi-text{font-size:.92rem;color:var(--c-text);line-height:1.75;margin-bottom:18px;font-style:italic}
+.testi-text::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--g4);line-height:0;vertical-align:-12px;margin-right:4px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--g6);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--g2);font-size:.9rem;flex-shrink:0}
+.author-name{font-weight:600;font-size:.88rem;color:var(--c-text);display:block}
+.author-loc{font-size:.75rem;color:var(--c-light)}
+
+/* ── BLOG PREVIEW ── */
+.blog-section{background:#fff}
+.blog-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{border-radius:var(--r-lg);overflow:hidden;border:1.5px solid rgba(0,0,0,0.06);transition:all .3s;background:#fff}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-med)}
+.blog-img{height:160px;background:var(--g6);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.bi-1{background:linear-gradient(135deg,#e8f4ed,#b8ddc8)}
+.bi-2{background:linear-gradient(135deg,#fef3ea,#fde0c4)}
+.bi-3{background:linear-gradient(135deg,#e8f0fe,#c8d8f8)}
+.blog-body{padding:20px}
+.blog-meta{display:flex;gap:10px;margin-bottom:10px}
+.blog-tag{font-size:.65rem;background:var(--g6);color:var(--g2);padding:3px 10px;border-radius:100px;font-weight:600;letter-spacing:.05em}
+.blog-read{font-size:.7rem;color:var(--c-light)}
+.blog-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:8px;color:var(--c-text);line-height:1.3}
+.blog-excerpt{font-size:.82rem;color:var(--c-muted);line-height:1.6;margin-bottom:14px}
+.blog-link{font-size:.8rem;color:var(--g3);font-weight:600;text-decoration:none;display:flex;align-items:center;gap:5px;transition:gap .2s}
+.blog-link:hover{gap:8px}
+
+/* ── CTA NEWSLETTER ── */
+.newsletter-section{padding:90px 48px;background:linear-gradient(150deg,var(--g1) 0%,var(--g2) 60%,var(--g3) 100%);position:relative;overflow:hidden;text-align:center}
+.newsletter-section::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,0.06),transparent 70%);top:-150px;right:-100px;border-radius:50%}
+.newsletter-section::after{content:'';position:absolute;width:350px;height:350px;background:radial-gradient(circle,rgba(212,129,58,0.15),transparent 70%);bottom:-100px;left:-50px;border-radius:50%}
+.nl-inner{position:relative;z-index:2;max-width:600px;margin:0 auto}
+.nl-tag{display:inline-block;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.2)}
+.nl-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);color:#fff;margin-bottom:14px;font-weight:600;line-height:1.15}
+.nl-inner h2 em{font-style:italic;color:#9de8b8}
+.nl-inner p{color:rgba(255,255,255,0.7);margin-bottom:36px;line-height:1.7;font-size:.97rem}
+.nl-form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.nl-input{flex:1;min-width:220px;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);border-radius:12px;padding:14px 18px;color:#fff;font-size:.92rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;backdrop-filter:blur(6px);transition:all .25s}
+.nl-input::placeholder{color:rgba(255,255,255,0.4)}
+.nl-input:focus{border-color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.18)}
+.nl-benefits{display:flex;justify-content:center;gap:24px;margin-top:22px;flex-wrap:wrap}
+.nl-benefit{font-size:.78rem;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:6px}
+.nl-benefit::before{content:'✓';color:#9de8b8;font-weight:700}
+
+/* ── FOOTER ── */
+footer{background:#0d1f16;color:rgba(255,255,255,0.5);padding:56px 48px 28px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;font-weight:600;display:block;margin-bottom:12px}
+.footer-brand p{font-size:.85rem;line-height:1.7;max-width:220px;color:rgba(255,255,255,0.45)}
+.footer-social{display:flex;gap:10px;margin-top:20px}
+.fs-link{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .2s}
+.fs-link:hover{background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.25)}
+.fs-link svg{width:14px;height:14px;fill:rgba(255,255,255,0.7)}
+.footer-col h4{color:rgba(255,255,255,0.8);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.footer-col a{display:block;color:rgba(255,255,255,0.4);text-decoration:none;font-size:.85rem;margin-bottom:9px;transition:color .2s}
+.footer-col a:hover{color:rgba(255,255,255,0.8)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.78rem}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{color:rgba(255,255,255,0.3);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:rgba(255,255,255,0.6)}
+
+/* ── MODALS / TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-strong);border:1.5px solid rgba(74,140,92,0.2);display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--c-text);z-index:9998;transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);max-width:340px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1.4rem;flex-shrink:0}
+.toast strong{display:block;font-size:.92rem;margin-bottom:2px}
+.toast span{font-size:.8rem;color:var(--c-muted)}
+
+/* ── WhatsApp float ── */
+.wa-btn{position:fixed;bottom:24px;left:24px;background:#25D366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);text-decoration:none;transition:all .2s;z-index:500}
+.wa-btn:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,0.5)}
+.wa-btn svg{width:26px;height:26px;fill:white}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonials-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{aspect-ratio:16/9;max-height:320px}
+  .about-accent{right:16px;bottom:-12px}
+}
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none;position:fixed;inset:0;background:var(--g1);flex-direction:column;justify-content:center;align-items:center;gap:32px;z-index:200}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1.1rem;color:rgba(255,255,255,0.85)}
+  .nav-cta{background:var(--c-amber) !important}
+  .hamburger{display:flex;z-index:201}
+  .hero-inner{grid-template-columns:1fr;padding:100px 24px 60px}
+  .hero-visual{display:none}
+  section{padding:60px 24px}
+  .trust-bar{padding:16px 24px;gap:20px}
+  .products-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .membership-banner{flex-direction:column;text-align:center}
+  .mb-price{text-align:center}
+  .footer-top{grid-template-columns:1fr}
+  .newsletter-section{padding:60px 24px}
+  .nl-form{flex-direction:column;align-items:center}
+  .nl-input{width:100%;min-width:unset}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .about-stats{grid-template-columns:1fr 1fr 1fr}
+  .input-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-btn" href="https://wa.me/59899000000" target="_blank" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🎉</span>
+  <div><strong>¡Bienvenida a la comunidad!</strong><span>Te llegará un correo con tus 3 recetas gratis.</span></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Xoxo Gonzales</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#productos">Tienda</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#blog">Blog</a>
+    <a href="#newsletter" class="nav-cta">¡Quiero recetas gratis!</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="inicio">
+  <div class="orb hero-orb orb1"></div>
+  <div class="orb hero-orb orb2"></div>
+  <div class="orb hero-orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">🌿 Próximamente — Mi tienda de recetas</div>
+      <h1>Come <em>rico</em>, vive sano,<br><strong>sin complicaciones.</strong></h1>
+      <p class="hero-desc">Hola, soy <strong>Xoxo Gonzales</strong>. Transformé mi alimentación sin sacrificar el sabor — y ahora quiero ayudarte a ti. Mi tienda de recetas digitales abre muy pronto. Sé de las primeras en entrar.</p>
+
+      <div class="cd-wrap">
+        <p class="cd-label">🕐 La tienda abre en</p>
+        <div class="countdown">
+          <div class="cd-unit"><div class="cd-box"><span class="cd-num" id="d">30</span><span class="cd-text">Días</span></div></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><div class="cd-box"><span class="cd-num" id="h">00</span><span class="cd-text">Horas</span></div></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><div class="cd-box"><span class="cd-num" id="m">00</span><span class="cd-text">Min</span></div></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><div class="cd-box"><span class="cd-num" id="s">00</span><span class="cd-text">Seg</span></div></div>
+        </div>
+      </div>
+
+      <div class="hero-form">
+        <label class="form-label">✉️ Suscríbete y recibe <strong>3 recetas gratis</strong> de regalo:</label>
+        <div class="input-group">
+          <div class="input-row">
+            <input class="field" type="text" id="f-name" placeholder="Tu nombre" autocomplete="given-name">
+            <input class="field" type="email" id="f-email" placeholder="tu@correo.com" autocomplete="email">
+          </div>
+          <button class="btn-main" onclick="subscribe('hero')" style="width:100%">🌿 ¡Quiero mis recetas gratis!</button>
+        </div>
+        <p class="form-note">Sin spam, solo recetas deliciosas. Cancela cuando quieras.</p>
+        <div class="success-msg" id="hero-ok">🎉 ¡Listo! Ya estás en la lista. Pronto te escribo con tus recetas.</div>
+      </div>
+
+      <div class="social-strip">
+        <span>Sígueme:</span>
+        <a class="social-pill" href="https://www.facebook.com/profile.php?id=61564853867110" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          Facebook · 16K
+        </a>
+        <a class="social-pill" href="https://www.tiktok.com/@dietassaludablesfit" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.24 8.24 0 004.82 1.54V6.78a4.85 4.85 0 01-1.05-.09z"/></svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="decorative-ring"></div>
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <span>📸</span>
+          Tu foto aquí<br>
+          <small style="font-size:.75rem;opacity:.6">Reemplaza con tu imagen</small>
+        </div>
+      </div>
+      <div class="float-badge fb-tl">
+        <span class="fb-icon">👥</span>
+        <span class="fb-val">16K</span>
+        <div class="fb-lbl">Seguidores</div>
+      </div>
+      <div class="float-badge fb-br">
+        <span class="fb-icon">🥗</span>
+        <span class="fb-val">100+</span>
+        <div class="fb-lbl">Recetas listas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🌿</span> <strong>100% ingredientes naturales</strong></div>
+  <div class="trust-item"><span class="trust-icon">⚡</span> <strong>Listas en menos de 30 min</strong></div>
+  <div class="trust-item"><span class="trust-icon">💰</span> <strong>Garantía de satisfacción</strong></div>
+  <div class="trust-item"><span class="trust-icon">📥</span> <strong>Descarga inmediata</strong></div>
+  <div class="trust-item"><span class="trust-icon">❤️</span> <strong>+16.000 personas felices</strong></div>
+</div>
+
+<!-- ═══ PRODUCTOS ═══ -->
+<section id="productos">
+  <div class="s-inner">
+    <div class="products-header reveal">
+      <div class="s-tag">🛒 Mi Tienda Digital</div>
+      <h2 class="s-title">Elige tu plan <em>saludable</em></h2>
+      <p class="s-sub">Productos digitales que se descargan al instante. Recetas reales, con ingredientes accesibles, explicadas paso a paso.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- GANCHO -->
+      <div class="product-card reveal reveal-d1">
+        <div class="card-ribbon">🔥 Más vendido</div>
+        <div class="card-visual cv-1">🌱</div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="meta-pill mp-diff">Principiante</span>
+            <span class="meta-pill mp-time">⏱ 10-20 min</span>
+          </div>
+          <div class="card-name">Mini Recetario Starter</div>
+          <p class="card-desc">Tu primer paso hacia una alimentación más sana. 15 recetas fáciles, deliciosas y con ingredientes que ya tenés en casa.</p>
+          <div class="card-includes">
+            <div class="include-item">15 recetas paso a paso</div>
+            <div class="include-item">Lista de ingredientes</div>
+            <div class="include-item">Valores nutricionales</div>
+            <div class="include-item">PDF descargable para siempre</div>
+          </div>
+          <div class="card-footer">
+            <div class="price-wrap">
+              <span class="price-orig">USD 9.99</span>
+              <span class="price-now">USD 4.99</span>
+              <span class="price-uyu">≈ UYU 200</span>
+            </div>
+            <button class="btn-card" onclick="showToast()">Quiero este 🌱</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRINCIPAL -->
+      <div class="product-card featured reveal reveal-d2">
+        <div class="card-featured-tag">⭐ Más completo</div>
+        <div class="card-visual cv-2">📖</div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="meta-pill mp-diff">Intermedio</span>
+            <span class="meta-pill mp-time">⏱ 20-40 min</span>
+          </div>
+          <div class="card-name">eBook Completo "Come Rico"</div>
+          <p class="card-desc">La guía definitiva de recetas saludables. Desayunos, almuerzos, cenas, snacks y postres sin culpa. Todo en un solo lugar.</p>
+          <div class="card-includes">
+            <div class="include-item">50+ recetas organizadas por categoría</div>
+            <div class="include-item">Guía de compras inteligente</div>
+            <div class="include-item">Tips de meal prep semanal</div>
+            <div class="include-item">Bonus: 5 smoothies detox</div>
+          </div>
+          <div class="card-footer">
+            <div class="price-wrap">
+              <span class="price-orig">USD 24.99</span>
+              <span class="price-now">USD 14.99</span>
+              <span class="price-uyu">≈ UYU 600</span>
+            </div>
+            <button class="btn-card" onclick="showToast()">¡Lo quiero! 📖</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="product-card reveal reveal-d3">
+        <div class="card-visual cv-3">📅</div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="meta-pill mp-diff">Avanzado</span>
+            <span class="meta-pill mp-time">⏱ Planificado</span>
+          </div>
+          <div class="card-name">Plan Mensual de Comidas</div>
+          <p class="card-desc">4 semanas de menú completo ya planeado para ti. Solo tenés que cocinar. Incluye lista de supermercado y horarios de prep.</p>
+          <div class="card-includes">
+            <div class="include-item">28 días de menú completo</div>
+            <div class="include-item">Lista de compras semanal</div>
+            <div class="include-item">Guía de preparación dominical</div>
+            <div class="include-item">Variantes veganas y sin gluten</div>
+          </div>
+          <div class="card-footer">
+            <div class="price-wrap">
+              <span class="price-orig">USD 39.99</span>
+              <span class="price-now">USD 24.99</span>
+              <span class="price-uyu">≈ UYU 990</span>
+            </div>
+            <button class="btn-card" onclick="showToast()">Planificar mi mes 📅</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBRESÍA -->
+    <div class="membership-banner reveal">
+      <div class="mb-left">
+        <div class="mb-tag">♾️ Recurrente</div>
+        <div class="mb-title">Club Xoxo Saludable</div>
+        <p class="mb-desc">Acceso a recetas nuevas cada semana, comunidad privada, webinars en vivo y soporte directo conmigo. Todo por un precio que no duele.</p>
+      </div>
+      <div class="mb-price">
+        <span class="mb-amt">USD 9.99</span>
+        <span class="mb-period">por mes · cancela cuando quieras</span>
+        <button class="btn-mb" onclick="showToast()">Unirme al club 🌿</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOBRE MÍ ═══ -->
+<section class="about-section" id="sobre-mi">
+  <div class="s-inner">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo">
+          <div class="about-photo-ph">
+            <span>📸</span>
+            <p>Tu foto aquí<br><small>Reemplaza con tu imagen favorita</small></p>
+          </div>
+        </div>
+        <div class="about-accent">
+          <span class="aa-num">16K</span>
+          <div class="aa-lbl">Seguidores</div>
+        </div>
+        <div class="about-deco">🌿</div>
+      </div>
+
+      <div class="about-content reveal reveal-d2">
+        <div class="s-tag">🌿 Mi historia</div>
+        <h2 class="s-title">Hola, soy<br><em>Xoxo Gonzales</em> 👋</h2>
+        <p class="about-p">Todo empezó porque me cansé de las dietas aburridas. Esas que te dicen que comer lechuga sin sabor y que el pollo hervido "está bien si le ponés limón". Yo no lo creía, y decidí demostrarlo.</p>
+        <p class="about-p">Empecé a experimentar en mi cocina con ingredientes reales, coloridos y accesibles. Descubrí que comer saludable puede ser increíblemente delicioso. Tanto que empecé a compartirlo en Facebook...</p>
+        <p class="about-p">Hoy somos más de <strong>16.000 personas cocinando juntas</strong>. Y ahora quiero que puedas llevar mis recetas en tu teléfono para siempre.</p>
+
+        <div class="about-values">
+          <div class="value-chip"><span>🌿</span> Ingredientes naturales</div>
+          <div class="value-chip"><span>⚡</span> Recetas rápidas</div>
+          <div class="value-chip"><span>💚</span> Sin sacrificar sabor</div>
+          <div class="value-chip"><span>📱</span> Para toda la familia</div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-n">16K</span>
+            <div class="stat-l">Seguidores</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-n">100+</span>
+            <div class="stat-l">Recetas creadas</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-n">3+</span>
+            <div class="stat-l">Años cocinando</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIOS ═══ -->
+<section class="testimonials-section" id="testimonios">
+  <div class="s-inner">
+    <div class="testimonials-header reveal">
+      <div class="s-tag">💬 Lo que dicen</div>
+      <h2 class="s-title">Personas que ya <em>comen mejor</em></h2>
+      <p class="s-sub">Más de 16.000 personas en Facebook ya preparan mis recetas. Aquí algunos de sus comentarios.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Hice la receta de bowl de quinoa y mi familia entera me la pidió de vuelta. No podía creer que algo tan sano fuera TAN rico.</p>
+        <div class="testi-author">
+          <div class="author-avatar">MG</div>
+          <div><span class="author-name">María G.</span><span class="author-loc">🇦🇷 Buenos Aires</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Llevaba años intentando comer sano y siempre recaía porque las recetas eran aburridas. Las de Xoxo son diferentes: son ricas de verdad.</p>
+        <div class="testi-author">
+          <div class="author-avatar">CL</div>
+          <div><span class="author-name">Carolina L.</span><span class="author-loc">🇺🇾 Montevideo</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">¡Los postres sin culpa son una maravilla! Mi hijo de 8 años no sabe que está comiendo sano y los pide todos los días. ¡Gracias Xoxo!</p>
+        <div class="testi-author">
+          <div class="author-avatar">VP</div>
+          <div><span class="author-name">Valeria P.</span><span class="author-loc">🇲🇽 Ciudad de México</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BLOG ═══ -->
+<section class="blog-section" id="blog">
+  <div class="s-inner">
+    <div class="blog-header reveal">
+      <div>
+        <div class="s-tag">📝 Recetas gratis</div>
+        <h2 class="s-title">Para que empieces <em>hoy</em></h2>
+      </div>
+      <a href="#newsletter" style="color:var(--g3);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap">Ver todas las recetas →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal reveal-d1">
+        <div class="blog-img bi-1">🥑</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Desayuno</span><span class="blog-read">⏱ 5 min lectura</span></div>
+          <div class="blog-title">Bowl de avena con frutas que se hace en 5 minutos</div>
+          <p class="blog-excerpt">El desayuno más fácil y nutritivo que vas a poder preparar antes de salir al trabajo. Rico, saciante y lleno de energía.</p>
+          <a href="#newsletter" class="blog-link">Leer receta completa →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-d2">
+        <div class="blog-img bi-2">🍗</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Almuerzo</span><span class="blog-read">⏱ 7 min lectura</span></div>
+          <div class="blog-title">Pollo al limón con verduras que sí tiene sabor</div>
+          <p class="blog-excerpt">Sin aceite extra, con especias naturales y listo en 25 minutos. Esta receta desmiente que lo sano tiene que ser insípido.</p>
+          <a href="#newsletter" class="blog-link">Leer receta completa →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal reveal-d3">
+        <div class="blog-img bi-3">🍫</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Postre</span><span class="blog-read">⏱ 4 min lectura</span></div>
+          <div class="blog-title">Brownies de chocolate que no te hacen sentir culpa</div>
+          <p class="blog-excerpt">Hechos con banana y cacao puro. Dulces, esponjosos y con solo 4 ingredientes. Sí, existen los postres sanos que saben a postre.</p>
+          <a href="#newsletter" class="blog-link">Leer receta completa →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER CTA ═══ -->
+<section class="newsletter-section" id="newsletter">
+  <div class="nl-inner">
+    <div class="nl-tag">🎁 Oferta de lanzamiento</div>
+    <h2>Sé la primera en entrar<br>con <em>precio especial</em></h2>
+    <p>Suscríbete ahora, recibe 3 recetas gratis inmediatamente y accede a un <strong style="color:#9de8b8;">40% de descuento</strong> exclusivo para suscriptoras el día del lanzamiento.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" id="nl-email" placeholder="tu@correo.com">
+      <button class="btn-main" onclick="subscribe('nl')">Quiero el descuento 🌿</button>
+    </div>
+    <div class="success-msg" id="nl-ok" style="margin-top:14px;max-width:400px;margin-left:auto;margin-right:auto">
+      🎉 ¡Perfecto! Ya eres parte de la comunidad. Pronto te escribo.
+    </div>
+    <div class="nl-benefits">
+      <span class="nl-benefit">Sin spam</span>
+      <span class="nl-benefit">3 recetas gratis</span>
+      <span class="nl-benefit">Descuento de lanzamiento</span>
+      <span class="nl-benefit">Cancela cuando quieras</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Xoxo Gonzales</span>
+        <p>Recetas saludables, fáciles y deliciosas para una vida mejor. Hecho con amor en Uruguay 🇺🇾</p>
+        <div class="footer-social">
+          <a class="fs-link" href="https://www.facebook.com/profile.php?id=61564853867110" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a class="fs-link" href="https://www.tiktok.com/@dietassaludablesfit" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.24 8.24 0 004.82 1.54V6.78a4.85 4.85 0 01-1.05-.09z"/></svg>
+          </a>
+          <a class="fs-link" href="mailto:saludybelleza52@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <a href="#productos">Mini Recetario</a>
+        <a href="#productos">eBook Completo</a>
+        <a href="#productos">Plan Mensual</a>
+        <a href="#productos">Club Xoxo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contenido</h4>
+        <a href="#blog">Recetas gratis</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="mailto:saludybelleza52@gmail.com">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de cookies</a>
+        <a href="#">Garantía de devolución</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Xoxo Gonzales – Recetas Saludables. Todos los derechos reservados.</span>
+      <div class="footer-legal">
+        <a href="mailto:saludybelleza52@gmail.com">saludybelleza52@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── COUNTDOWN ──
+const launch=new Date();launch.setDate(launch.getDate()+30);
+function tick(){
+  const diff=launch-new Date();
+  if(diff<=0)return;
+  const p=(n)=>String(n).padStart(2,'0');
+  document.getElementById('d').textContent=p(Math.floor(diff/86400000));
+  document.getElementById('h').textContent=p(Math.floor(diff%86400000/3600000));
+  document.getElementById('m').textContent=p(Math.floor(diff%3600000/60000));
+  document.getElementById('s').textContent=p(Math.floor(diff%60000/1000));
+}
+tick();setInterval(tick,1000);
+
+// ── NAV SCROLL ──
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+// ── HAMBURGER ──
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.getElementById('navLinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ── SUBSCRIBE ──
+function subscribe(src){
+  let email='',name='';
+  if(src==='hero'){
+    email=document.getElementById('f-email').value.trim();
+    name=document.getElementById('f-name').value.trim();
+  }else{
+    email=document.getElementById('nl-email').value.trim();
+  }
+  if(!email||!email.includes('@')||!email.includes('.')){
+    alert('Por favor ingresá un correo válido 😊');return;
+  }
+  // Aquí conectarías con Mailchimp/ConvertKit/etc.
+  console.log('Suscriptora:',{name,email,source:src});
+  if(src==='hero'){
+    document.getElementById('f-email').value='';
+    document.getElementById('f-name').value='';
+    document.getElementById('hero-ok').style.display='block';
+  }else{
+    document.getElementById('nl-email').value='';
+    document.getElementById('nl-ok').style.display='block';
+  }
+  showToast();
+}
+
+// ── TOAST ──
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),5000);
+}
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── ENTER = SUBMIT ──
+document.querySelectorAll('input[type="email"]').forEach(inp=>{
+  inp.addEventListener('keypress',e=>{
+    if(e.key==='Enter'){
+      const src=inp.id.includes('nl')?'nl':'hero';
+      subscribe(src);
+    }
+  });
+});
+</script>
+</body>
+</html>
